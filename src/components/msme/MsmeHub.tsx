@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Activity, BookMarked, Bot, Gavel, Scale, Shuffle, Sparkles } from "lucide-react";
 import type { MsmeRecord, Passport } from "@/lib/types";
 import type { TwinVitals } from "@/lib/twin";
@@ -39,6 +39,13 @@ interface MsmeHubProps {
 
 export function MsmeHub({ record, passport, twin, wrapped, trust, remix, compliance }: MsmeHubProps) {
   const [active, setActive] = useState("passport");
+
+  // Allow deep-linking a tab via ?tab=trust|twin|remix|compliance|wrapped|decision.
+  // Read client-side only (window) so the SSG page isn't deopted by useSearchParams.
+  useEffect(() => {
+    const tab = new URLSearchParams(window.location.search).get("tab");
+    if (tab && TABS.some((t) => t.key === tab)) setActive(tab);
+  }, []);
 
   return (
     <div className="space-y-6">
