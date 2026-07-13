@@ -19,6 +19,7 @@ import { Card, CardBody, CardHeader, CardTitle } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
 import { Badge } from "@/components/ui/Badge";
 import { cn } from "@/lib/cn";
+import { UploadStep } from "./UploadStep";
 
 export interface BusinessLite {
   id: string;
@@ -40,7 +41,7 @@ const SOURCES = [
   { key: "sc", label: "Supply Chain", detail: "Supplier diversity & payment terms", icon: Building2 },
 ];
 
-const STEPS = ["Select business", "Consent", "Fetch data"];
+const STEPS = ["Select business", "Upload documents", "Consent", "Fetch data"];
 
 export function ApplyWizard({ businesses }: { businesses: BusinessLite[] }) {
   const router = useRouter();
@@ -51,7 +52,7 @@ export function ApplyWizard({ businesses }: { businesses: BusinessLite[] }) {
 
   // Reveal data sources one-by-one when the fetch step begins.
   useEffect(() => {
-    if (step !== 2) return;
+    if (step !== 3) return;
     setFetched(0);
     const timer = setInterval(() => {
       setFetched((n) => {
@@ -115,8 +116,13 @@ export function ApplyWizard({ businesses }: { businesses: BusinessLite[] }) {
         </Card>
       )}
 
-      {/* Step 2 — consent */}
+      {/* Step 2 — upload documents */}
       {step === 1 && selected && (
+        <UploadStep businessName={selected.name} onBack={() => setStep(0)} onContinue={() => setStep(2)} />
+      )}
+
+      {/* Step 3 — consent */}
+      {step === 2 && selected && (
         <Card>
           <CardHeader className="flex items-center gap-2">
             <Lock size={18} className="text-primary" />
@@ -156,8 +162,8 @@ export function ApplyWizard({ businesses }: { businesses: BusinessLite[] }) {
               </span>
             </label>
             <div className="flex justify-between">
-              <Button variant="ghost" onClick={() => setStep(0)}>Back</Button>
-              <Button disabled={!consented} onClick={() => setStep(2)}>
+              <Button variant="ghost" onClick={() => setStep(1)}>Back</Button>
+              <Button disabled={!consented} onClick={() => setStep(3)}>
                 <BadgeCheck size={16} /> Grant consent & continue
               </Button>
             </div>
@@ -165,8 +171,8 @@ export function ApplyWizard({ businesses }: { businesses: BusinessLite[] }) {
         </Card>
       )}
 
-      {/* Step 3 — fetch */}
-      {step === 2 && selected && (
+      {/* Step 4 — fetch */}
+      {step === 3 && selected && (
         <Card>
           <CardHeader>
             <CardTitle>Fetching alternate data…</CardTitle>
