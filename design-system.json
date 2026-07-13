@@ -1,0 +1,75 @@
+{
+  "meta": {
+    "app": "health-score",
+    "definedOn": "2026-07-13",
+    "references": [
+      "IDBI Bank brand cues — deep institutional green primary + warm amber accent (consistent with Track 2 prospect-assist)",
+      "Business Passport metaphor — visa 'stamps' rendered in a warm ink accent; passport-book neutrals",
+      "Spotify/Netflix 'Wrapped' year-in-review — vivid per-dimension colors for the six visas",
+      "Light-only theme for a daytime bank credit-officer console",
+      "Explainability-first: every score chip decomposes into named signals"
+    ]
+  },
+  "colors": {
+    "primary": "#0B7A4B",
+    "primaryHover": "#096A41",
+    "primaryForeground": "#FFFFFF",
+    "accent": "#C2410C",
+    "accentHover": "#9A3412",
+    "accentForeground": "#FFFFFF",
+    "background": "#F5F7F5",
+    "surface": "#FFFFFF",
+    "surfaceHover": "#EEF4F1",
+    "surfaceMuted": "#F0F3F1",
+    "border": "#E1E8E4",
+    "borderStrong": "#CBD6CF",
+    "textPrimary": "#132019",
+    "textMuted": "#5C6B63",
+    "textFaint": "#8A9790",
+    "success": "#1E9E5A",
+    "successBg": "#E7F6EE",
+    "warning": "#E8A317",
+    "warningBg": "#FDF4E1",
+    "error": "#DC2626",
+    "errorBg": "#FDECEC",
+    "info": "#2563EB",
+    "infoBg": "#E8F0FE",
+    "stampInk": "#B0472B",
+    "stampInkFaint": "#F3E3DD",
+    "dimCashflow": "#0EA5A0",
+    "dimTrust": "#7C3AED",
+    "dimSupplyChain": "#2563EB",
+    "dimVisibility": "#DB2777",
+    "dimCompliance": "#0B7A4B",
+    "dimResilience": "#EA580C"
+  },
+  "typography": {
+    "fontSans": "Inter",
+    "fontSerif": "'Playfair Display', Georgia, serif",
+    "scale": {
+      "xs": "0.75rem",
+      "sm": "0.875rem",
+      "base": "1rem",
+      "lg": "1.125rem",
+      "xl": "1.25rem",
+      "2xl": "1.5rem",
+      "3xl": "1.875rem",
+      "4xl": "2.5rem",
+      "5xl": "3.5rem"
+    }
+  },
+  "radius": {
+    "sm": "6px",
+    "md": "8px",
+    "lg": "12px",
+    "xl": "16px",
+    "2xl": "24px",
+    "full": "9999px"
+  },
+  "shadows": {
+    "sm": "0 1px 2px rgba(19,32,25,0.05)",
+    "md": "0 4px 12px rgba(19,32,25,0.08)",
+    "lg": "0 8px 32px rgba(19,32,25,0.12)",
+    "stamp": "0 2px 0 rgba(176,71,43,0.25)"
+  }
+}

@@ -1,0 +1,138 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * Design tokens — the single source of truth, mirrored from design-system.json.
+ * Components reference these only via Tailwind classes (bg-primary, text-foreground-muted)
+ * or var(--...). No hardcoded hex anywhere else. (Workspace CLAUDE.md §3.)
+ */
+:root {
+  --color-primary: #0b7a4b;
+  --color-primary-hover: #096a41;
+  --color-primary-foreground: #ffffff;
+  --color-accent: #c2410c;
+  --color-accent-hover: #9a3412;
+  --color-accent-foreground: #ffffff;
+
+  --color-background: #f5f7f5;
+  --color-surface: #ffffff;
+  --color-surface-hover: #eef4f1;
+  --color-surface-muted: #f0f3f1;
+  --color-border: #e1e8e4;
+  --color-border-strong: #cbd6cf;
+
+  --color-text-primary: #132019;
+  --color-text-muted: #5c6b63;
+  --color-text-faint: #8a9790;
+
+  --color-success: #1e9e5a;
+  --color-success-bg: #e7f6ee;
+  --color-warning: #e8a317;
+  --color-warning-bg: #fdf4e1;
+  --color-error: #dc2626;
+  --color-error-bg: #fdecec;
+  --color-info: #2563eb;
+  --color-info-bg: #e8f0fe;
+
+  --color-stamp-ink: #b0472b;
+  --color-stamp-ink-faint: #f3e3dd;
+
+  --color-dim-cashflow: #0ea5a0;
+  --color-dim-trust: #7c3aed;
+  --color-dim-supply-chain: #2563eb;
+  --color-dim-visibility: #db2777;
+  --color-dim-compliance: #0b7a4b;
+  --color-dim-resilience: #ea580c;
+
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-serif: "Playfair Display", Georgia, "Times New Roman", serif;
+
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-2xl: 24px;
+
+  --shadow-sm: 0 1px 2px rgba(19, 32, 25, 0.05);
+  --shadow-md: 0 4px 12px rgba(19, 32, 25, 0.08);
+  --shadow-lg: 0 8px 32px rgba(19, 32, 25, 0.12);
+  --shadow-stamp: 0 2px 0 rgba(176, 71, 43, 0.25);
+}
+
+* {
+  border-color: var(--color-border);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-background);
+  color: var(--color-text-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Passport "rubber stamp" look — used by earned visa stamps. */
+.stamp-earned {
+  color: var(--color-stamp-ink);
+  border: 2px solid var(--color-stamp-ink);
+  border-radius: var(--radius-lg);
+  transform: rotate(-4deg);
+  box-shadow: var(--shadow-stamp);
+}
+
+.stamp-pending {
+  color: var(--color-text-faint);
+  border: 2px dashed var(--color-border-strong);
+  border-radius: var(--radius-lg);
+}
+
+/* Guilloché-style subtle passport paper texture for hero surfaces. */
+.passport-paper {
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(11, 122, 75, 0.06) 1px, transparent 0);
+  background-size: 16px 16px;
+}
+
+@keyframes stamp-in {
+  0% {
+    opacity: 0;
+    transform: rotate(-4deg) scale(1.6);
+  }
+  70% {
+    opacity: 1;
+    transform: rotate(-4deg) scale(0.94);
+  }
+  100% {
+    transform: rotate(-4deg) scale(1);
+  }
+}
+
+.animate-stamp-in {
+  animation: stamp-in 0.45s cubic-bezier(0.3, 1.4, 0.5, 1) both;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fade-up 0.4s ease-out both;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}
