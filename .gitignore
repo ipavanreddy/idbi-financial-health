@@ -15,6 +15,9 @@ next-env.d.ts
 .DS_Store
 *.pem
 
+# local agent / editor config — never deploy or track
+.claude/
+
 # debug
 npm-debug.log*
 yarn-debug.log*

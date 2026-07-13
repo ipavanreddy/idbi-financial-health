@@ -1,0 +1,15 @@
+# Netlify deployment for the MSME Business Passport (Next.js 14 App Router).
+# The official @netlify/plugin-nextjs runtime handles: the auth middleware,
+# the dynamic landing route (/ reads the auth cookie), and the SSG /msme/[id]
+# passport pages. Netlify auto-installs the plugin on detect; pinning it here
+# makes the build deterministic.
+
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
+
+[build.environment]
+  NODE_VERSION = "20"
