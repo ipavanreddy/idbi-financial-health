@@ -22,7 +22,7 @@ export default function LoginPage() {
     }
     setBusy(true);
     setAuthCookie();
-    router.push("/");
+    router.push("/dashboard");
     router.refresh();
   }
 

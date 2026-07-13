@@ -29,7 +29,7 @@ export default function MsmePage({ params }: { params: { id: string } }) {
   return (
     <div className="space-y-6">
       <Link
-        href="/"
+        href="/dashboard"
         className="inline-flex items-center gap-1.5 text-sm font-semibold text-foreground-muted transition-colors hover:text-foreground no-print"
       >
         <ArrowLeft size={16} /> Back to portfolio
