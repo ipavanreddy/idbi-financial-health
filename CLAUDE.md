@@ -20,6 +20,19 @@ supply chain) into:
 3. **Credit-officer decision** — go / conditional / no-go band, suggested ceiling
    and rate, conditions, and a "look beyond the credit score" contrast vs the bureau.
 
+Three added surfaces (new tabs, do not intersect the above):
+
+4. **Real-time Trust Graph** — a continuously-updating trust index from five
+   behavioural factors (consistency · spending discipline · repayment · saving
+   trends · account activity), blended **80% behaviour / 20% CIBIL** (100%
+   behaviour when there's no bureau file). The line ticks live client-side.
+5. **Business Remix** — last year's data remixed into a timing playbook: a
+   monthly cash-strength calendar plus when to invest, when to borrow (ahead of
+   the seasonal trough), and where to place idle surplus.
+6. **Compliance & Legal** — a dedicated column: KYC (PAN, GSTIN, bank account,
+   Udyam), every approved data consent (validity, DPDP), and government notices
+   / statutory actions derived from the data (GST gaps, EPFO delays, NI-Act flags).
+
 **Thesis:** a disciplined 681 can be safer than an undisciplined 843. Keep the
 bureau score, but look beyond it. Explainability is the product.
 
@@ -58,6 +71,9 @@ the score) · SageMaker (optional future ML on top of the deterministic base).
   weights + thresholds live here; Shristi signs them off.**
 - `src/lib/twin.ts` — digital-twin vitals + `simulateLoan()`.
 - `src/lib/wrapped.ts` — Year-Wrapped derivation.
+- `src/lib/trust.ts` — real-time trust (5 factors, CIBIL de-weighted to 20%).
+- `src/lib/remix.ts` — seasonal timing playbook (invest / borrow / deploy).
+- `src/lib/compliance.ts` — KYC, consents, government notices (fixed ref date).
 - `src/components/…` — `ui/` primitives, `charts/`, `passport/`, `twin/`,
   `wrapped/`, `decision/`, `msme/`, `layout/`.
 - `src/app/…` — `/` portfolio, `/apply` onboarding wizard, `/msme/[id]` hub.
